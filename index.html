@@ -1,256 +1,1063 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LOG – Build the Life You Mean to Live</title>
+  <meta name="description" content="LOG is an all-in-one personal productivity, habit streaks, Pomodoro + App Blocker, budget & Udhar, and daily planner app for Android.">
+  <link rel="icon" type="image/png" href="images/log_logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-<!-- Primary Meta Tags -->
-<title>Pradeep Maurya | Full Stack Developer</title>
-<meta name="title" content="Pradeep Maurya | Full Stack Developer">
-<meta name="description" content="Namaste! I can help you to build your applications.">
+    :root {
+      --purple: #6B5CE7;
+      --purple-dark: #5446C9;
+      --purple-light: #EAE7FB;
+      --purple-mid: #9B8EF0;
+      --gold: #F5A623;
+      --green: #38B27B;
+      --bg: #F6F5FD;
+      --surface: #FFFFFF;
+      --surface-soft: #EFEFFB;
+      --text-primary: #181433;
+      --text-secondary: #5E5A7A;
+      --text-muted: #8F8BAE;
+      --border: rgba(107, 92, 231, 0.14);
+      --shadow: 0 18px 48px rgba(36, 26, 102, 0.08);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+    }
 
-<!-- Open Graph / Facebook -->
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://hipradeep.in/">
-<meta property="og:title" content="Pradeep Maurya | Full Stack Developer">
-<meta property="og:description" content="Namaste! I can help you to build your applications.">
-<meta property="og:image" content="images/hipradeep_wb1.png">
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
 
-<!-- Twitter -->
-<meta property="twitter:card" content="summary_large_image">
-<meta property="twitter:url" content="https://hipradeep.in/">
-<meta property="twitter:title" content="Pradeep Maurya | Full Stack Developer">
-<meta property="twitter:description" content="Namaste! I can help you to build your applications.">
-<meta property="twitter:image" content="images/hipradeep_wb1.png">
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(155, 142, 240, 0.22), transparent 38%),
+        radial-gradient(circle at 88% 18%, rgba(107, 92, 231, 0.14), transparent 42%),
+        var(--bg);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
 
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-0evHe/X+R7YkIZDRvuzKMRqM+OrBnVFBL6DOitfPri4tjfHxaWutUpFmBp4vmVor" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" />
-  <link rel="stylesheet" href="css/style.css">
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(246, 245, 253, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.93rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--purple);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(107, 92, 231, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(107, 92, 231, 0.34);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--purple-mid);
+      background: var(--surface-soft);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-size: 1.2rem;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 20px 18px;
+      border-top: 1px solid var(--border);
+      background: rgba(246, 245, 253, 0.97);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .mobile-drawer a:hover {
+      background: var(--surface);
+      color: var(--purple);
+    }
+
+    /* HERO */
+    .hero {
+      padding: 56px 0 48px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--purple-light);
+      color: var(--purple);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--purple);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 520px;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* PHONE MOCKUP */
+    .phone-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 340px;
+      background: #1A1633;
+      border-radius: 38px;
+      padding: 12px;
+      box-shadow: 0 28px 64px rgba(26, 22, 51, 0.22);
+    }
+
+    .phone-screen {
+      background: linear-gradient(180deg, #F6F5FD 0%, #ECEAF9 100%);
+      border-radius: 28px;
+      padding: 18px 16px 20px;
+      color: var(--text-primary);
+    }
+
+    .phone-notch {
+      width: 96px;
+      height: 18px;
+      background: #1A1633;
+      border-radius: 999px;
+      margin: 0 auto 14px;
+    }
+
+    .phone-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .phone-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .phone-date {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    .streak-pill {
+      background: rgba(56, 178, 123, 0.14);
+      color: #218558;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .mock-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 13px;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 16px rgba(107, 92, 231, 0.06);
+    }
+
+    .mock-card-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mock-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .mock-value {
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .mock-sub {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .quick-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+      font-size: 0.73rem;
+      font-weight: 600;
+    }
+
+    .quick-chip div {
+      font-size: 1.05rem;
+      margin-bottom: 3px;
+    }
+
+    /* SECTIONS */
+    .section {
+      padding: 56px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 38px;
+    }
+
+    .section-kicker {
+      color: var(--purple);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+    }
+
+    /* FEATURES GRID */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--purple-mid);
+    }
+
+    .feature-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--purple-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      margin-bottom: 16px;
+    }
+
+    .feature-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* INTERACTIVE MODULE TABS */
+    .tabs-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--purple);
+      color: #fff;
+      border-color: var(--purple);
+      box-shadow: 0 8px 20px rgba(107, 92, 231, 0.25);
+    }
+
+    .module-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .module-points {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .module-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+    }
+
+    .module-points li::before {
+      content: "✓";
+      color: var(--purple);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .module-preview-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    /* STEPS */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--purple-light);
+      color: var(--purple);
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .step-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .step-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* CTA */
+    .cta-box {
+      background: linear-gradient(135deg, #211B47, #4B3EC4);
+      color: #fff;
+      border-radius: 28px;
+      padding: 44px 28px;
+      text-align: center;
+      box-shadow: 0 24px 56px rgba(33, 27, 71, 0.24);
+    }
+
+    .cta-box h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      margin-bottom: 12px;
+    }
+
+    .cta-box p {
+      color: rgba(255, 255, 255, 0.82);
+      max-width: 520px;
+      margin: 0 auto 26px;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #181433;
+      font-weight: 700;
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 36px 0 44px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    /* MOBILE VIEW */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .features-grid,
+      .module-panel,
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 34px 0 28px;
+      }
+
+      .hero-grid {
+        gap: 30px;
+      }
+
+      .section {
+        padding: 40px 0;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links,
+      .nav-actions .btn-primary {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .hero-cta .btn,
+      .cta-actions .btn {
+        width: 100%;
+      }
+
+      .module-panel {
+        padding: 20px;
+      }
+
+      .tabs-bar {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .tab-btn {
+        flex: 0 0 auto;
+      }
+    }
+  </style>
 </head>
 
 <body>
-  <nav class="nav navbar navbar-expand-lg  fixed-top shadow-sm  mb-3 bg-white">
-    <div class="container">
-      <a class="navbar-brand" href="index.html"><img src="images/logo.png" height="50" /></a>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img src="images/log_logo.png" alt="LOG Logo">
+        <span>LOG</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#modules">Modules</a>
+        <a href="#how">How It Works</a>
+        <a href="#download">Download</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://drive.google.com/file/d/1hF8AIKGf-ktffhrLyhxaHVGxLVHR8m8Q/view?usp=drivesdk" target="_blank" rel="noopener" class="btn btn-primary">Download APK</a>
+        <button class="mobile-menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      </div>
     </div>
-  </nav>
 
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#features" onclick="closeMenu()">Features</a>
+      <a href="#modules" onclick="closeMenu()">Modules</a>
+      <a href="#how" onclick="closeMenu()">How It Works</a>
+      <a href="#download" onclick="closeMenu()">Download APK</a>
+    </div>
+  </header>
 
-  <div class="container" style="margin-top:85px">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill-badge">✨ Lavender Soft UI • Android App</div>
+        <h1>Build the life you <span>mean</span> to live.</h1>
+        <p class="hero-sub">
+          Track daily activities, lock down distracting apps &amp; websites during Pomodoro focus, manage your budget &amp; Udhar, and stay consistent — all in one calm app.
+        </p>
 
-    <div class="row">
-      <!-- Profle -->
-      <div class="col-lg-8 col-md-12 col-sm-12 ">
+        <div class="hero-cta">
+          <a href="https://drive.google.com/file/d/1hF8AIKGf-ktffhrLyhxaHVGxLVHR8m8Q/view?usp=drivesdk" target="_blank" rel="noopener" class="btn btn-primary">
+            Download Free (Android)
+          </a>
+          <a href="#modules" class="btn btn-secondary">
+            Explore Modules
+          </a>
+        </div>
 
-        <!-- profile -->
-        <div class="row">
-          <div class="col-sm-6 mt-3 px-3">
-            <div class=" rounded image-conat">
-              <img class="profile-image" src="images/11957821.jpg" alt="">
-            </div>
+        <div class="hero-meta">
+          <span>🛡️ System-wide App &amp; URL Blocker</span>
+          <span>🔥 Streak Heatmaps</span>
+          <span>📱 Home Screen Widgets</span>
+        </div>
+      </div>
 
-            <div class="px-1 mt-4 ">
-              <a href="https://bit.ly/pmr-v22"
-                target="_blank">
-                <button type="button" class="btn btn-resume col-12">Resume</button></a>
-            </div>
-
-          </div>
-          <div class="col-sm-6 mt-3">
-
-            <div class="col rounded p-3 bg">
-              <div class="row">
-                <div class="ts">Pradeep Maurya</div>
-                <div class="ts-sub">Full stack developer</div>
-                <div class=" ts-12 mt-3"><i class="bi-geo-alt-fill me-2"></i>Ghazipur, UP, India, 275203</div>
-                <div class="ts-12"><i class="bi bi-envelope-fill me-2"></i><a href="mailto: pradeepmaurya.cse@gmail.com"
-                    style="text-decoration: none;">pradeepmaurya.cse@gmail.com</a> </div>
-
-                <div class="px-4 mt-3 ">
-                  <a href="https://github.com/hipradeep" target="_blank">
-                    <button type="button" class="btn  btn-black1 col-12 ">
-                      <i class="bi bi-github me-2"></i>Github Profile</button> </a>
-
-                </div>
-                <div class="ts-12 mt-3 ">
-                  <i class="bi bi-linkedin linkedIn"></i> <a href="https://www.linkedin.com/in/hipradeep/"
-                    target="_blank">LinkedIn</a>
-                </div>
+      <!-- MOBILE APP PREVIEW -->
+      <div class="phone-wrap">
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="phone-notch"></div>
+            <div class="phone-header">
+              <div>
+                <div class="phone-title">Today's LOG</div>
+                <div class="phone-date">Focus • Habits • Money</div>
               </div>
-
+              <div class="streak-pill">🔥 14d Streak</div>
             </div>
 
+            <div class="mock-card">
+              <div class="mock-card-row">
+                <div>
+                  <div class="mock-label">App Blocker</div>
+                  <div class="mock-value">Protection Active</div>
+                  <div class="mock-sub">12 social apps &amp; URLs blocked</div>
+                </div>
+                <span style="font-size: 1.4rem;">🛡️</span>
+              </div>
+            </div>
+
+            <div class="mock-card">
+              <div class="mock-card-row">
+                <div>
+                  <div class="mock-label">Pomodoro Focus</div>
+                  <div class="mock-value">25:00 Deep Work</div>
+                  <div class="mock-sub">Auto-blocks distractions</div>
+                </div>
+                <span style="font-size: 1.4rem;">🎯</span>
+              </div>
+            </div>
+
+            <div class="mock-card">
+              <div class="mock-card-row">
+                <div>
+                  <div class="mock-label">Daily Budget</div>
+                  <div class="mock-value">₹420 / ₹1,000</div>
+                  <div class="mock-sub">58% remaining today</div>
+                </div>
+                <span style="font-size: 1.4rem;">💵</span>
+              </div>
+            </div>
+
+            <div class="quick-grid">
+              <div class="quick-chip"><div>💧</div>Water</div>
+              <div class="quick-chip"><div>⏱️</div>Fasting</div>
+              <div class="quick-chip"><div>📝</div>Notes</div>
+            </div>
           </div>
         </div>
-
-        <!-- Skill Set -->
-        <div class="mt-3">
-          <h4>Skills</h4>
-        </div>
-        <div class="row rounded p-3 bg mt-3 mx-0 ts-16">
-
-          <div class="col-lg-3 col-sm-4 col-6 p-1">
-            <img src="images/bootstrap.svg" height="30"> Bootstrap
-          </div>
-          <div class="col-lg-3 col-sm-4 col-6 p-1">
-            <img src="images/icons8-react.svg" height="30"> ReactJS
-          </div>
-          <div class="col-lg-3 col-sm-4 col-6 p-1">
-            <img src="images/icons8-node-js-48.png" height="30"> Node
-          </div>
-          <div class="col-lg-3 col-sm-4 col-6 p-1">
-            <img src="images/java-original.svg" height="30"> Java
-          </div>
-
-          <div class="col-lg-3 col-sm-4 col-6 p-1">
-            <img src="images/spring.svg" height="30"> Spring
-          </div>
-          <div class="col-lg-3 col-sm-4 col-6 p-1">
-            <img src="images/mysql.svg" height="30"> MySQL
-          </div>
-          <div class="col-lg-3 col-sm-4 col-6 p-1">
-            <img src="images/mongodb-original.svg" height="30"> MongoDB
-          </div>
-          <div class="col-lg-3 col-sm-4 col-6 p-1">
-            <img src="images/android.svg" height="30"> Android
-          </div>
-          <div class="col-lg-3 col-sm-4 col-6 p-1">
-            <img src="images/flutter.svg" height="30"> Flutter
-          </div>
-
-
-        </div>
-      </div>
-      <!-- Projects Links -->
-      <div class="d-block d-lg-none d-sm-block  mt-3 ">
-        <h4>Projects</h4>
-      </div>
-      <div class="col-lg-4 col-md-12 col-sm-12  mt-3">
-
-        <div class="col rounded px-4 py-3 bg">
-          <div class="d-none d-lg-block mb-3">
-            <h4>Projects</h4>
-          </div>
-          <!--  project link ------------------------------------------------------------------------------------------------------------------>
-          <div class="row rounded bg-white p-2 mb-3">
-
-            <div class="col-9">
-              <div class="ts-16">Blog React App</div>
-
-              <div class="ts-12">Web Application</div>
-              <div class="text-truncate ts-12 "> <a href="https://github.com/hipradeep/NodeLearn/tree/main/_blogProject"
-                  target="_blank">https://github.com/hipradeep/NodeLearn/tree/main/_blogProject</a></div>
-            </div>
-
-            <div class="col-3 text-center  align-self-center">
-              <i class="bi-5x bi-arrow-right-circle-fill sq-30 "></i>
-            </div>
-          </div>
-          <!-- project link ------------------------------------------------------------------------------------------------------------------>
-          <div class="row rounded bg-white p-2 mb-3">
-            <div class="col-9">
-
-              <div class="ts-16">Node</div>
-
-              <div class="ts-12">Learning Node</div>
-              <div class="text-truncate ts-12 "> <a href="https://github.com/hipradeep/NodeLearn">https://github.com/hipradeep/NodeLearn</a></div>
-            </div>
-
-            <div class="col-3 text-center  align-self-center">
-              <i class="bi-5x bi-arrow-right-circle-fill sq-30 "></i>
-            </div>
-          </div>
-          <!--  project link ------------------------------------------------------------------------------------------------------------------>
-          <div class="row rounded bg-white p-2 mb-3">
-            <div class="col-9">
-
-              <div class="ts-16">Spring Boot Blog Api</div>
-
-              <div class="ts-12">Web Application</div>
-              <div class="text-truncate ts-12 "> <a href="https://github.com/hipradeep/SpringBoot-blog-api">https://github.com/hipradeep/SpringBoot-blog-api</a></div>
-            </div>
-
-            <div class="col-3 text-center  align-self-center">
-              <i class="bi-5x bi-arrow-right-circle-fill sq-30 "></i>
-            </div>
-          </div>
-          <!--  project link ------------------------------------------------------------------------------------------------------------------>
-          <div class="row rounded bg-white p-2 mb-3">
-            <div class="col-9">
-
-              <div class="ts-16">Sevlets, Hibernate, JSP</div>
-
-              <div class="ts-12">Web Application</div>
-              <div class="text-truncate ts-12 "> <a href="https://github.com/hipradeep/WebJava">https://github.com/hipradeep/WebJava</a></div>
-            </div>
-
-            <div class="col-3 text-center  align-self-center">
-              <i class="bi-5x bi-arrow-right-circle-fill sq-30 "></i>
-            </div>
-          </div>
-          <!--  project link ------------------------------------------------------------------------------------------------------------------>
-          <div class="row rounded bg-white p-2 mb-3">
-            <div class="col-9">
-
-              <div class="ts-16">Google Assistant App </div>
-
-              <div class="ts-12">Mobile Application</div>
-              <div class="text-truncate ts-12 "> <a href="https://github.com/hipradeep/GoogleAssistantApp_java">https://github.com/hipradeep/GoogleAssistantApp_java</a></div>
-            </div>
-
-            <div class="col-3 text-center  align-self-center">
-              <i class="bi-5x bi-arrow-right-circle-fill sq-30 "></i>
-            </div>
-          </div>
-          <!--  project link ------------------------------------------------------------------------------------------------------------------>
-          <div class="row rounded bg-white p-2 mb-3">
-            <div class="col-9">
-
-              <div class="ts-16">Takingnotes App</div>
-
-              <div class="ts-12">Mobile Application</div>
-              <div class="text-truncate ts-12 "> <a href="https://github.com/hipradeep/SimpleNoteAppUsingRoom">https://github.com/hipradeep/SimpleNoteAppUsingRoom</a></div>
-            </div>
-
-            <div class="col-3 text-center  align-self-center">
-              <i class="bi-5x bi-arrow-right-circle-fill sq-30 "></i>
-            </div>
-          </div>
-          <!--  project link ------------------------------------------------------------------------------------------------------------------>
-          <div class="row rounded bg-white p-2 mb-3">
-            <div class="col-9">
-
-              <div class="ts-16">Java Learn </div>
-
-              <div class="ts-12">Learning Java</div>
-              <div class="text-truncate ts-12 "> <a href="#">https://github.com/hipradeep/javalearn</a></div>
-            </div>
-
-            <div class="col-3 text-center  align-self-center">
-              <i class="bi-5x bi-arrow-right-circle-fill sq-30 "></i>
-            </div>
-          </div>
-       
-
-        </div>
-
       </div>
     </div>
+  </section>
 
-    <!-- footer -->
-    <div class="bg mt-5 ">
-      <footer class="footer">
-        <p class="copyright text-center ts-12 p-2">Pradeep Maurya © 2022</p>
-      </footer>
+  <!-- FEATURES -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Everything In One Place</div>
+        <h2 class="section-title">Designed for daily clarity, not clutter.</h2>
+        <p class="section-desc">
+          Replace five separate trackers with one cohesive, distraction-free Android workspace.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🛡️</div>
+          <h3>App &amp; URL Blocker</h3>
+          <p>Block distracting websites across all browsers and lock native social apps—always on or automatically during Pomodoro sessions.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🔥</div>
+          <h3>Activities &amp; Check-ins</h3>
+          <p>Log daily habits in one tap, inspect streak history, and visualize consistency with monthly heatmaps and bar charts.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3>Pomodoro &amp; Hour Log</h3>
+          <p>Run focus timers with live Android notification controls and log hours across study, work, and personal projects.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">💵</div>
+          <h3>Budget &amp; Udhar</h3>
+          <p>Track expenses with category donut charts, monthly trends, and a clean Udhar ledger for money lent or borrowed.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">💧</div>
+          <h3>Water &amp; Fasting</h3>
+          <p>Hit daily hydration goals and track fasting windows with smart reminders and interactive Android home screen widgets.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📝</div>
+          <h3>Notes &amp; Day Planner</h3>
+          <p>Plan priorities on a daily timeline and capture mood-tagged notes with sticky reminders.</p>
+        </div>
+      </div>
     </div>
+  </section>
 
+  <!-- INTERACTIVE MODULES -->
+  <section class="section" id="modules">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Interactive Preview</div>
+        <h2 class="section-title">Built to work together.</h2>
+      </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-pprn3073KE6tl6bjs2QrFaJGz5/SUsLqktiwsUTF55Jfv3qYSDhgCecCxMW52nD2"
-      crossorigin="anonymous"></script>
+      <div class="tabs-bar" role="tablist">
+        <button class="tab-btn active" onclick="showModule('blocker', this)">App Blocker</button>
+        <button class="tab-btn" onclick="showModule('habits', this)">Habits &amp; Streaks</button>
+        <button class="tab-btn" onclick="showModule('budget', this)">Budget &amp; Udhar</button>
+        <button class="tab-btn" onclick="showModule('widgets', this)">Home Widgets</button>
+      </div>
+
+      <div class="module-panel" id="modulePanel">
+        <div>
+          <h3 id="modTitle" style="font-family: 'Syne', sans-serif; font-size: 1.45rem; margin-bottom: 10px;">
+            System-Wide App &amp; URL Blocker
+          </h3>
+          <p id="modDesc" style="color: var(--text-secondary); font-size: 0.96rem;">
+            Stay in deep work without willpower. Block websites at the DNS &amp; browser level and block native mobile apps with one switch.
+          </p>
+          <ul class="module-points" id="modPoints">
+            <li>Block domains everywhere (Chrome, Brave, in-app WebViews)</li>
+            <li>Block specific paths like YouTube Shorts &amp; Instagram Reels</li>
+            <li>Auto-enable when a Pomodoro focus timer starts</li>
+          </ul>
+        </div>
+        <div class="module-preview-box" id="modPreview">
+          <div class="mock-label">Live Rule Preview</div>
+          <div class="mock-card" style="margin-top: 10px;">
+            <div class="mock-card-row">
+              <div>
+                <div class="mock-value">▶️ YouTube</div>
+                <div class="mock-sub">youtube.com • App &amp; Web</div>
+              </div>
+              <span class="streak-pill">Blocked</span>
+            </div>
+          </div>
+          <div class="mock-card" style="margin-bottom: 0;">
+            <div class="mock-card-row">
+              <div>
+                <div class="mock-value">📸 Instagram</div>
+                <div class="mock-sub">instagram.com • App &amp; Web</div>
+              </div>
+              <span class="streak-pill">Blocked</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Simple Workflow</div>
+        <h2 class="section-title">Start in under 60 seconds.</h2>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Pick your daily focus</h3>
+          <p>Set up your activities, daily budget, water goal, and distracting apps you want blocked.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Log in one tap</h3>
+          <p>Use Dashboard Quick Actions or Android Home Widgets to check in without opening deep menus.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Watch streaks compound</h3>
+          <p>Review weekly &amp; monthly graphs, heatmaps, and focus hours as your consistency grows.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD CTA -->
+  <section class="section" id="download">
+    <div class="container">
+      <div class="cta-box">
+        <h2>Ready to build your daily rhythm?</h2>
+        <p>Free to download for Android. Clean Lavender Soft UI, offline-friendly speed, and Firebase sync.</p>
+        <div class="cta-actions">
+          <a href="https://drive.google.com/file/d/1hF8AIKGf-ktffhrLyhxaHVGxLVHR8m8Q/view?usp=drivesdk" target="_blank" rel="noopener" class="btn btn-gold">
+            Download Android APK
+          </a>
+          <a href="#features" class="btn btn-outline-light">
+            View All Features
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © 2026 LOG • <a href="https://logapp.in" style="color: var(--purple); font-weight: 600;">logapp.in</a>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+
+    menuBtn.addEventListener('click', () => {
+      const isOpen = mobileDrawer.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      menuBtn.textContent = isOpen ? '✕' : '☰';
+    });
+
+    function closeMenu() {
+      mobileDrawer.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    }
+
+    const MODULES = {
+      blocker: {
+        title: 'System-Wide App & URL Blocker',
+        desc: 'Stay in deep work without willpower. Block websites at the DNS & browser level and block native mobile apps with one switch.',
+        points: [
+          'Block domains everywhere (Chrome, Brave, in-app WebViews)',
+          'Block specific paths like YouTube Shorts & Instagram Reels',
+          'Auto-enable when a Pomodoro focus timer starts'
+        ],
+        preview: `
+          <div class="mock-label">Live Rule Preview</div>
+          <div class="mock-card" style="margin-top: 10px;">
+            <div class="mock-card-row">
+              <div><div class="mock-value">▶️ YouTube</div><div class="mock-sub">youtube.com • App &amp; Web</div></div>
+              <span class="streak-pill">Blocked</span>
+            </div>
+          </div>
+          <div class="mock-card" style="margin-bottom: 0;">
+            <div class="mock-card-row">
+              <div><div class="mock-value">📸 Instagram</div><div class="mock-sub">instagram.com • App &amp; Web</div></div>
+              <span class="streak-pill">Blocked</span>
+            </div>
+          </div>`
+      },
+      habits: {
+        title: 'Activities, Streaks & Heatmaps',
+        desc: 'Turn daily intentions into visible streaks with fast check-ins, archive support, and calendar heatmaps.',
+        points: [
+          'One-tap activity check-in sheets with custom notes',
+          'Visual streak history & monthly calendar highlights',
+          'Smart activity reminders & boot-persistent schedules'
+        ],
+        preview: `
+          <div class="mock-label">Streak Snapshot</div>
+          <div class="mock-card" style="margin-top: 10px;">
+            <div class="mock-card-row">
+              <div><div class="mock-value">📚 Deep Study</div><div class="mock-sub">21 days in a row</div></div>
+              <span class="streak-pill">★ Done</span>
+            </div>
+          </div>
+          <div class="mock-card" style="margin-bottom: 0;">
+            <div class="mock-card-row">
+              <div><div class="mock-value">🏃 Morning Run</div><div class="mock-sub">9 days in a row</div></div>
+              <span class="streak-pill">Pending</span>
+            </div>
+          </div>`
+      },
+      budget: {
+        title: 'Budget & Udhar Ledger',
+        desc: 'Keep every rupee accounted for with category breakdowns, daily/monthly charts, and personal Udhar tracking.',
+        points: [
+          'Interactive expense donut chart & category filters',
+          'Daily & monthly spend comparison graphs',
+          'Dedicated Udhar screen for money lent & borrowed'
+        ],
+        preview: `
+          <div class="mock-label">Money Overview</div>
+          <div class="mock-card" style="margin-top: 10px;">
+            <div class="mock-card-row">
+              <div><div class="mock-value">Monthly Budget</div><div class="mock-sub">₹12,450 spent of ₹25,000</div></div>
+              <span class="streak-pill">49%</span>
+            </div>
+          </div>
+          <div class="mock-card" style="margin-bottom: 0;">
+            <div class="mock-card-row">
+              <div><div class="mock-value">Udhar Balance</div><div class="mock-sub">2 open settlements</div></div>
+              <span class="streak-pill">+₹1,500</span>
+            </div>
+          </div>`
+      },
+      widgets: {
+        title: 'Adaptive Android Home Widgets',
+        desc: 'Log water and check your next pending activity straight from your Android home screen.',
+        points: [
+          'Pending Activity widget with next due time',
+          'Water Log widget with instant +250ml tap',
+          'Adaptive light & dark theme support'
+        ],
+        preview: `
+          <div class="mock-label">Home Screen Widgets</div>
+          <div class="mock-card" style="margin-top: 10px;">
+            <div class="mock-card-row">
+              <div><div class="mock-value">💧 Water Log</div><div class="mock-sub">1,750 / 2,500 ml today</div></div>
+              <span class="streak-pill">+250ml</span>
+            </div>
+          </div>
+          <div class="mock-card" style="margin-bottom: 0;">
+            <div class="mock-card-row">
+              <div><div class="mock-value">⏰ Next Activity</div><div class="mock-sub">Evening Review • 7:00 PM</div></div>
+              <span class="streak-pill">Ready</span>
+            </div>
+          </div>`
+      }
+    };
+
+    function showModule(key, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const data = MODULES[key];
+      document.getElementById('modTitle').textContent = data.title;
+      document.getElementById('modDesc').textContent = data.desc;
+      document.getElementById('modPoints').innerHTML = data.points.map(p => `<li>${p}</li>`).join('');
+      document.getElementById('modPreview').innerHTML = data.preview;
+    }
+  </script>
 </body>
 
 </html>
