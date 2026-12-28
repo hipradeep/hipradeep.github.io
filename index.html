@@ -18,22 +18,41 @@
     }
 
     :root {
-      --purple: #6B5CE7;
-      --purple-dark: #5446C9;
-      --purple-light: #EAE7FB;
-      --purple-mid: #9B8EF0;
-      --gold: #F5A623;
-      --green: #38B27B;
-      --bg: #F6F5FD;
+      --purple: #873DF0;
+      --purple-dark: #7028D9;
+      --purple-light: #F0E7FF;
+      --purple-mid: #E5D8FF;
+      --gold: #FFC247;
+      --green: #20A46B;
+      --bg: #F7F5FF;
       --surface: #FFFFFF;
-      --surface-soft: #EFEFFB;
-      --text-primary: #181433;
-      --text-secondary: #5E5A7A;
-      --text-muted: #8F8BAE;
-      --border: rgba(107, 92, 231, 0.14);
-      --shadow: 0 18px 48px rgba(36, 26, 102, 0.08);
+      --surface-soft: #FAF9FF;
+      --text-primary: #17152F;
+      --text-secondary: #73738A;
+      --text-muted: #B2B0C1;
+      --border: #EAE7F2;
+      --nav-bg: rgba(247, 245, 255, 0.88);
+      --shadow: 0 18px 48px rgba(135, 61, 240, 0.08);
       --radius-lg: 24px;
       --radius-md: 16px;
+    }
+
+    [data-theme="dark"] {
+      --purple: #9A6BFF;
+      --purple-dark: #8750E8;
+      --purple-light: #32264D;
+      --purple-mid: #44365F;
+      --gold: #F5C84B;
+      --green: #35C58A;
+      --bg: #0D1020;
+      --surface: #171C30;
+      --surface-soft: #202840;
+      --text-primary: #F4F2FF;
+      --text-secondary: #9298AD;
+      --text-muted: #626A80;
+      --border: #30364B;
+      --nav-bg: rgba(13, 16, 32, 0.88);
+      --shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
     }
 
     html {
@@ -44,13 +63,14 @@
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background:
-        radial-gradient(circle at 12% 8%, rgba(155, 142, 240, 0.22), transparent 38%),
-        radial-gradient(circle at 88% 18%, rgba(107, 92, 231, 0.14), transparent 42%),
+        radial-gradient(circle at 12% 8%, rgba(135, 61, 240, 0.16), transparent 38%),
+        radial-gradient(circle at 88% 18%, rgba(154, 107, 255, 0.12), transparent 42%),
         var(--bg);
       color: var(--text-primary);
       line-height: 1.6;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     a {
@@ -72,7 +92,7 @@
       z-index: 50;
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      background: rgba(246, 245, 253, 0.85);
+      background: var(--nav-bg);
       border-bottom: 1px solid var(--border);
     }
 
@@ -174,13 +194,27 @@
       cursor: pointer;
     }
 
+    .theme-toggle-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-size: 1.05rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
     .mobile-drawer {
       display: none;
       flex-direction: column;
       gap: 8px;
       padding: 12px 20px 18px;
       border-top: 1px solid var(--border);
-      background: rgba(246, 245, 253, 0.97);
+      background: var(--nav-bg);
     }
 
     .mobile-drawer.open {
@@ -280,7 +314,7 @@
     }
 
     .phone-screen {
-      background: linear-gradient(180deg, #F6F5FD 0%, #ECEAF9 100%);
+      background: linear-gradient(180deg, var(--bg) 0%, var(--surface-soft) 100%);
       border-radius: 28px;
       padding: 18px 16px 20px;
       color: var(--text-primary);
@@ -322,12 +356,12 @@
     }
 
     .mock-card {
-      background: #FFFFFF;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 13px;
       margin-bottom: 10px;
-      box-shadow: 0 6px 16px rgba(107, 92, 231, 0.06);
+      box-shadow: 0 6px 16px rgba(135, 61, 240, 0.06);
     }
 
     .mock-card-row {
@@ -683,6 +717,7 @@
       </nav>
 
       <div class="nav-actions">
+        <button class="theme-toggle-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle Light / Dark theme">🌙</button>
         <a href="https://drive.google.com/file/d/1hF8AIKGf-ktffhrLyhxaHVGxLVHR8m8Q/view?usp=drivesdk" target="_blank" rel="noopener" class="btn btn-primary">Download APK</a>
         <button class="mobile-menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
       </div>
@@ -937,6 +972,26 @@
   </footer>
 
   <script>
+    const themeBtn = document.getElementById('themeBtn');
+    const rootEl = document.documentElement;
+    const savedTheme = localStorage.getItem('log_web_theme');
+    if (savedTheme === 'dark') {
+      rootEl.setAttribute('data-theme', 'dark');
+      themeBtn.textContent = '☀️';
+    }
+    themeBtn.addEventListener('click', () => {
+      const isDark = rootEl.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        rootEl.removeAttribute('data-theme');
+        localStorage.setItem('log_web_theme', 'light');
+        themeBtn.textContent = '🌙';
+      } else {
+        rootEl.setAttribute('data-theme', 'dark');
+        localStorage.setItem('log_web_theme', 'dark');
+        themeBtn.textContent = '☀️';
+      }
+    });
+
     const menuBtn = document.getElementById('menuBtn');
     const mobileDrawer = document.getElementById('mobileDrawer');
 
