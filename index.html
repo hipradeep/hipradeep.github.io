@@ -95,10 +95,10 @@
     }
 
     .brand img {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      object-fit: cover;
+      height: 30px;
+      width: auto;
+      object-fit: contain;
+      display: block;
     }
 
     .nav-links {
@@ -671,9 +671,8 @@
   <!-- NAVBAR -->
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="#" class="brand">
-        <img src="images/log_logo.png" alt="LOG Logo">
-        <span>LOG</span>
+      <a href="#" class="brand" aria-label="LOG Home">
+        <img src="images/log_logo.png" alt="LOG">
       </a>
 
       <nav class="nav-links" aria-label="Main navigation">
